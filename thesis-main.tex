@@ -7,20 +7,23 @@
 \usepackage{acronym}
 
 \school{\unibo}
-\programme{Corso di Laurea [Magistrale?] in Ingegneria e Scienze Informatiche}
-\title{Fancy Title}
-\author{Candidate Name}
+\programme{Corso di Laurea Magistrale in Ingegneria e Scienze Informatiche}
+\title{ChromaRIP}
+\author{Alessandro Agosta}
 \date{\today}
-\subject{Supervisor's course name}
-\supervisor{Prof. Supervisor Here}
-\cosupervisor{Dott. CoSupervisor 1}
-\morecosupervisor{Dott. CoSupervisor 2}
-\session{I}
-\academicyear{2022-2023}
+\subject{Software Process Engineering}
+\supervisor{Prof. Danilo Pianini}
+% \cosupervisor{Dott. CoSupervisor 1}
+% \morecosupervisor{Dott. CoSupervisor 2}
+\session{III}
+\academicyear{2025-2026}
 
 % Definition of acronyms
-\acrodef{IoT}{Internet of Thing}
-\acrodef{vm}[VM]{Virtual Machine}
+\acrodef{RIP}{Raster Image Processor}
+\acrodef{DPI}{Dots Per Inches}
+
+
+% \acrodef{vm}[VM]{Virtual Machine}
 
 
 \mainlinespacing{1.241} % line spacing in mainmatter, comment to default (1)
@@ -50,27 +53,73 @@ Optional. Max a few lines.
 \label{chap:introduction}
 %----------------------------------------------------------------------------------------
 
-Write your intro here.
-\sidenote{Add sidenotes in this way. They are named after the author of the thesis}
-
-You can use acronyms that your defined previously,
-such as \ac{IoT}.
+%Write your intro here.
+%\sidenote{Add sidenotes in this way. They are named after the author of the thesis}
 %
-If you use acronyms twice,
-they will be written in full only once
-(indeed, you can mention the \ac{IoT} now without it being fully explained).
+%You can use acronyms that your defined previously,
+%such as \ac{RIP}.
+%%
+%If you use acronyms twice,
+%they will be written in full only once
+%(indeed, you can mention the \ac{RIP} now without it being fully explained).
+%%
+%In some cases, you may need a plural form of the acronym.
+%%
+%For instance,
+%that you are discussing \acp{DPI},
+%you may need both \ac{DPI} and \acp{DPI}.
 %
-In some cases, you may need a plural form of the acronym.
+%\paragraph{Structure of the Thesis}
 %
-For instance,
-that you are discussing \acp{vm},
-you may need both \ac{vm} and \acp{vm}.
+%\note{At the end, describe the structure of the paper}
 
-\paragraph{Structure of the Thesis}
+%----------------------------------------------------------------------------------------
+\chapter{Background}
+\label{chap:background}
 
-\note{At the end, describe the structure of the paper}
+\section{Digital Printing and Raster Input Processor}
+% Storia della stampa, stampa digitale moderna
+% Contone/Halftone, CMYK e 7-ink
 
-\chapter{State of the art}
+\section{Raster Input Processing and Image Formats}
+% Formati immagine (TIFF, PNG, JPEG, PSD): compressione, bit depth, DPI e profilo ICC
+% Sample layout: Interleaved/Chunk o Planar, alpha compositing
+
+\section{Geometric Transformations and Resampling}
+% Pixel e DPI
+% Scaling, cropping, orientation/rotation.
+% Filtri e algoritmi di resampling
+
+\section{Colorimetry, Color Spaces and Icc Color Management}
+% Additivo (RGB) e CMYK, Spazio colore indipendente CIE XYZ / CIELAB
+% Rendering Intent
+% LittleCMS (Color Management Modules)
+% LUT e interpolazione del colore come strututtre tridimensionali per le trasformazioni 
+
+\section{Calibration, Linearization and Ink Limiting}
+% Limiti della stampa su superfici reali
+    % limite sul colore eiettato
+    % linearizzazione, calibrazione
+
+\section{Halftoning, Quantization and Dithering}
+% Livelli di output
+% quantizzazione a profondità di bit minori (1,2 e 4)
+% Floyd-Steinberg, Ordered Dithering, Nearest Level, Blue Noise
+
+
+\section{High-Performance and Memory-Bounded Raster Processing}
+% Full Image / Banded
+% Parallelism
+% Array of Structures / Strutucture of Arrays
+% Vectorization
+
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+\chapter{Analysis}
+\label{chap:analysis}
+%----------------------------------------------------------------------------------------
 
 I suggest referencing stuff as follows: \cref{fig:random-image} or \Cref{fig:random-image}
 
@@ -83,13 +132,39 @@ I suggest referencing stuff as follows: \cref{fig:random-image} or \Cref{fig:ran
 
 \section{Some cool topic}
 
-\chapter{Contribution}
+
+
+
+%----------------------------------------------------------------------------------------
+\chapter{Design}
+\label{chap:design}
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+\chapter{Implementation}
+\label{chap:implemenentation}
+%----------------------------------------------------------------------------------------
+
 
 You may also put some code snippet (which is NOT float by default), eg: \cref{lst:random-code}.
 
 \lstinputlisting[float,language=Java,label={lst:random-code}]{listings/HelloWorld.java}
 
 \section{Fancy formulas here}
+
+
+%----------------------------------------------------------------------------------------
+\chapter{Evaluation}
+\label{chap:evaluation}
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+\chapter{Conclusion}
+\label{chap:conclusion}
+%----------------------------------------------------------------------------------------
+
 
 %----------------------------------------------------------------------------------------
 % BIBLIOGRAPHY
