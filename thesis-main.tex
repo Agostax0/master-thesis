@@ -229,7 +229,80 @@ Optional. Max a few lines.
 \label{chap:design}
 %----------------------------------------------------------------------------------------
 
+\section{System Architecture and Layering}
 
+\subsection{Clean Architecture}
+% Strict inward dependencies
+
+% Core <- Infrastructure <- Cli, Benchmarks, Samples
+% Core <- UnitTest
+% Infrastructure <- IntegrationTests, End2EndTests, TestingCorpus
+
+\subsection{Host Ports}
+% IRipInputProvider, ProgressReporter, OutputPresenter, ImplementationProvider
+
+\section{Prelight Validation and Job Planning}
+
+\subsection{Specification Engine}
+% PreflightValidator, IPreflightRule/IPreflightSpecification
+
+\subsection{Immutable Job Plan}
+% RipPlan, RipPlanBuilder
+
+\section{Pipeline Orchestration}
+
+\subsection{Stage Composition}
+% BandPipelineORchestrator
+% StageComposer 
+% IRipStep, IRipBandStep, IRipFullImageStep
+
+% ImageToBands <=> BandsToImage 
+
+\subsection{Bounded Channels and Order Preservation}
+% BandProducerStep -> BandTransformStep -> BandConsumerStep
+% Source -> Pipe -> Sink
+% StepDecorators
+
+\section{Banded Execution, Memory Control and Resampling Margins}
+
+\subsection{Memory Governance}
+% BandPlanner, BandAdmission, BandBuffferPool
+
+\subsection{Streaming Input and Row Carry}
+% BandReader, BandRowCarry
+% SkiaBandReader, LibTiffBandReader, PsdBandReader
+
+\subsection{Data Layout}
+% Sample Arrangment -> Interleaved/Planar
+% SampleArrangementGuard
+
+\section{Color, Calibration and Halftoning}
+
+\subsection{Color Conversion and Direct-Mapped Cache}
+% LittleCMSColorEngine, lcmsNET
+% IAlphaCompositor, IColorEngine
+% ColorLookupTable
+
+\subsection{Resampling}
+% PreciseBandResampleEngine
+% MagickDistortBandResampleEngine
+
+\subsection{1D LUT Composition}
+% LutApplicationStrategy
+
+\subsection{Halftoning and Packing}
+% IQuantizer
+% IDitherEngine
+% MaskScreener / ScreenKernel
+
+\section{Output Atomicity and Error Model}
+
+\subsection{Atomic Output Sinks}
+% TiffSeparationFiles, TiffCompositeFIle
+
+\subsection{Error and Cancellation Model}
+% RipResult / RipError, RipErrorCode
+% CancellationToken
 
 %----------------------------------------------------------------------------------------
 \chapter{Implementation}
