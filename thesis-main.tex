@@ -159,6 +159,8 @@ Optional. Max a few lines.
 % Image geometry, Resampling and Alpha compositing
 % Icc Color Management and Source Profile Policy
 
+% Guardare il csv delle issue di gitlab
+
 %----------------------------------------------------------------------------------------
 \subsection{Non-Functional Requirements}
 %----------------------------------------------------------------------------------------
@@ -310,12 +312,92 @@ Optional. Max a few lines.
 %----------------------------------------------------------------------------------------
 
 
-You may also put some code snippet (which is NOT float by default), eg: \cref{lst:random-code}.
+% You may also put some code snippet (which is NOT float by default), eg: \cref{lst:random-code}.
+% 
+% \lstinputlisting[float,language=Java,label={lst:random-code}]{listings/HelloWorld.java}
+% 
+% \section{Fancy formulas here}
 
-\lstinputlisting[float,language=Java,label={lst:random-code}]{listings/HelloWorld.java}
+\section{Solution architecture, Build System and Static Analysis}
 
-\section{Fancy formulas here}
+\subsection{Workspace and Project Layout}
+% Core, Infrastructure, Cli, Samples, Benchmarks, UnitTest, IntegrationTests
 
+\subsection{Build and Dependency Governanace}
+
+
+\section{Core Data Models, Memory Pooling and Banded Orchestration}
+
+\subsection{Zero-Copy and Layout Primitives}
+% COntoneBand, ContoneIMage, SampleStrides, PlanarRows
+
+\subsection{Buffer Pooling}
+% MemoryPool
+
+\subsection{Pipes and Filter Execution}
+% StageComposer, ImagePipelineOrchestrator/BandPipelineOrchestrator
+% BandPipe, BandADmission
+% BandTransformStep
+
+\section{Input Decoding, Geomtry and Resampling}
+
+\subsection{Streaming Band Readers and Row Carry}
+% BandReaderBase, BandRowCarry
+
+\subsection{Format Specific Decoders}
+% LIbTiffBandReader / LibTiffImageReader
+% SkiaBandReader / SkiaImageReader
+% PsdBandReader / PSdImageReader / MagickPsdImageReader
+
+
+\subsection{Resampling and Banded Rotation}
+% PreciseBandResample, MagickDIstortBandResample
+% RotateBandStep
+
+\section{Color Management, Memoization and 1D Calibration LUTs}
+
+\subsection{LittleCMS Integration}
+% LitteCMSCOlorEngine
+
+\subsection{Lock-Free COlor Memoization}
+% ColorLookupTable
+
+\subsection{Calibration, Ink limits and LUTs}
+% TextCsvLutReader
+
+\section{Halftoning, 2-Bit packing and SIMD Vectorization}
+\subsection{Quantization}
+% IQuantizer, EquidistantQUantizer, NonEquidistantQUantizer
+
+\subsection{Dithering Engines}
+% BLueNoise, FloydSteinberg, MultilevelOrdered, NearestLevel
+
+\subsection{Portable SIMD Acceleration}
+% MaskScreener and ScreenKernel
+% NEarestLEvelPAckingEngine + TwoBItKernels
+
+\section{Output Writers and CLI}
+\section{Atomic Tiff Writers}
+% TiffSeparationFIles, TiffCOmpositeFile, SkiaThumbnailWriter
+
+\subsection{CLI}
+% CliApplication, CliFramework, CLiCOmmand
+% preflight, rip, config dump/validate, inspect, convert
+
+\section{Verification Tooling, Benchmarking Harness and CI/CD}
+\subsection{Automated Test Suite}
+% UnitTest
+% IntegrationTests
+% TestImageCOrpus
+% EndToEndTests
+% MemoryTests
+
+\subsection{Benchmarking}
+% Benchmark Matrix, permutations
+
+\subsection{CI/CD and Release Packaging}
+% validate, test, security, package, release
+% Semantic versioning, semantic releasing, git hooks
 
 %----------------------------------------------------------------------------------------
 \chapter{Evaluation}
