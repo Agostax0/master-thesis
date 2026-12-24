@@ -49,8 +49,7 @@ Optional. Max a few lines.
 \mainmatter
 
 %----------------------------------------------------------------------------------------
-\chapter{Introduction}
-\label{chap:introduction}
+\chapter{Introduction}\label{chap:introduction}
 %----------------------------------------------------------------------------------------
 
 %Write your intro here.
@@ -74,51 +73,49 @@ Optional. Max a few lines.
 %\note{At the end, describe the structure of the paper}
 
 %----------------------------------------------------------------------------------------
-\chapter{Background}
-\label{chap:background}
+\chapter{Background}\label{chap:background}
 
 \section{Digital Printing and Raster Input Processor}
-% Storia della stampa, stampa digitale moderna
-% Contone/Halftone, CMYK e 7-ink
+ Storia della stampa, stampa digitale moderna
+ Contone/Halftone, CMYK e 7-ink
 
 \section{Raster Input Processing and Image Formats}
-% Formati immagine (TIFF, PNG, JPEG, PSD): compressione, bit depth, DPI e profilo ICC
-% Sample layout: Interleaved/Chunk o Planar, alpha compositing
+ Formati immagine (TIFF, PNG, JPEG, PSD): compressione, bit depth, DPI e profilo ICC
+ Sample layout: Interleaved/Chunk o Planar, alpha compositing
 
 \section{Geometric Transformations and Resampling}
-% Pixel e DPI
-% Scaling, cropping, orientation/rotation.
-% Filtri e algoritmi di resampling
+ Pixel e DPI
+ Scaling, cropping, orientation/rotation.
+ Filtri e algoritmi di resampling
 
 \section{Colorimetry, Color Spaces and Icc Color Management}
-% Additivo (RGB) e CMYK, Spazio colore indipendente CIE XYZ / CIELAB
-% Rendering Intent
-% LittleCMS (Color Management Modules)
-% LUT e interpolazione del colore come strututtre tridimensionali per le trasformazioni 
+ Additivo (RGB) e CMYK, Spazio colore indipendente CIE XYZ / CIELAB
+ Rendering Intent
+ LittleCMS (Color Management Modules)
+ LUT e interpolazione del colore come strututtre tridimensionali per le trasformazioni 
 
 \section{Calibration, Linearization and Ink Limiting}
-% Limiti della stampa su superfici reali
-    % limite sul colore eiettato
-    % linearizzazione, calibrazione
+ Limiti della stampa su superfici reali
+     limite sul colore eiettato
+     linearizzazione, calibrazione
 
 \section{Halftoning, Quantization and Dithering}
-% Livelli di output
-% quantizzazione a profondità di bit minori (1,2 e 4)
-% Floyd-Steinberg, Ordered Dithering, Nearest Level, Blue Noise
+ Livelli di output
+ quantizzazione a profondità di bit minori (1,2 e 4)
+ Floyd-Steinberg, Ordered Dithering, Nearest Level, Blue Noise
 
 
 \section{High-Performance and Memory-Bounded Raster Processing}
-% Full Image / Banded
-% Parallelism
-% Array of Structures / Strutucture of Arrays
-% Vectorization
+ Full Image / Banded
+ Parallelism
+ Array of Structures / Strutucture of Arrays
+ Vectorization
 
 %----------------------------------------------------------------------------------------
 
 
 %----------------------------------------------------------------------------------------
-\chapter{Analysis}
-\label{chap:analysis}
+\chapter{Analysis}\label{chap:analysis}
 %----------------------------------------------------------------------------------------
 % 
 % I suggest referencing stuff as follows: \cref{fig:random-image} or \Cref{fig:random-image}
@@ -133,21 +130,20 @@ Optional. Max a few lines.
 % \section{Some cool topic}
 
 \section{High-level goals}
-% "Printer-agnostic raster-processing library and thin CLI.
-    % RGB, CMYK and N-Color raster images into Tiff separations or composite.
-    % Deterministic, reproducible, band heights.
-    % Bounded memory usage
-    % "Zero silent assumptions" Explicit source-profile resolution, explcit errors for unsupported configs
+ "Printer-agnostic raster-processing library and thin CLI.
+     RGB, CMYK and N-Color raster images into Tiff separations or composite.
+     Deterministic, reproducible, band heights.
+     Bounded memory usage
+     "Zero silent assumptions" Explicit source-profile resolution, explcit errors for unsupported configs
         
 \section{Constraints}
-% .Net 10 win-x64
-% Tiff contract
-% Process contract  Icc -> ink limit -> linearization, characterized level response
-% Print condition
-
-% Input matrix: supported/unsupported formats, rulesets
-% Licensing % IP
-% Static Analysis & Code quality
+.Net 10 win-x64
+Tiff contract
+Process contract  Icc, ink limit, linearization, characterized level response
+Print condition
+Input matrix: supported/unsupported formats, rulesets
+Licensing and IP
+Static Analysis and Code quality
 
 \section{Functional and non-functional requirements}
 
@@ -155,11 +151,11 @@ Optional. Max a few lines.
 \subsection{Functional Requirements}
 %----------------------------------------------------------------------------------------
 
-% Input Format Matrix, Raster Decoding and Preflight validation
-% Image geometry, Resampling and Alpha compositing
-% Icc Color Management and Source Profile Policy
+ Input Format Matrix, Raster Decoding and Preflight validation
+ Image geometry, Resampling and Alpha compositing
+ Icc Color Management and Source Profile Policy
 
-% Guardare il csv delle issue di gitlab
+ % Guardare il csv delle issue di gitlab
 
 %----------------------------------------------------------------------------------------
 \subsection{Non-Functional Requirements}
@@ -169,146 +165,145 @@ Optional. Max a few lines.
 
 \section{Requirements analysis}
 
-% Requirement dependencies
+ Requirement dependencies
 
-% Requirement interaction
-    % Full / Banded Accuracy / Determinism
-    % Thoughput / Accuracy / Equivalence
-    % Decoupling / Native Interop
+ Requirement interaction
+     Full / Banded Accuracy / Determinism
+     Thoughput / Accuracy / Equivalence
+     Decoupling / Native Interop
 
-% Verification and Acceptance Mapping
+ Verification and Acceptance Mapping
 
 \section{Problem analysis}
 
-% Memory constraints on Large Rasters
+ Memory constraints on Large Rasters
 
-% Cross-Band State Continuity
-    % Resampling's extra margin rows
-    % Error Diffusion on Floyd Steinberg
+ Cross-Band State Continuity
+     Resampling's extra margin rows
+     Error Diffusion on Floyd Steinberg
 
-% Color Pipeline ORdering and Duplicate corrections
+ Color Pipeline ORdering and Duplicate corrections
 
-% Non-Equidistant Phsysical Drop Levels
+ Non-Equidistant Phsysical Drop Levels
 
-% Failure Atomicity and Native Resource Safety
+ Failure Atomicity and Native Resource Safety
 
-% CPU/SIMD Portability and Determinism
+ CPU/SIMD Portability and Determinism
 
 \section{Domain model}
 
 \subsection{Input}
-% IRasterSource, RasterProperties, ImageFormat
+ IRasterSource, RasterProperties, ImageFormat
 
 \subsection{Preflight}
-% PreflightValidator, IPreflightRule
+ PreflightValidator, IPreflightRule
 
 \subsection{Configuration and planning}
-% RipPlan
+ RipPlan
 
 \subsection{Job}
-% RipRunOptions, JobExecutionContext
+ RipRunOptions, JobExecutionContext
 
 \subsection{Geometry}
-% GeometryPlan
+ GeometryPlan
 
 \subsection{Band}
-% BandPlan, ContoneBands, SampleArrangement
+ BandPlan, ContoneBands, SampleArrangement
 
 \subsection{Color}
-% IccProfile, ColorLookupTable
+ IccProfile, ColorLookupTable
 
 \subsection{Calibration}
-% CalibrationCurves, Linearization, InkLimits, Mask
+ CalibrationCurves, Linearization, InkLimits, Mask
 
 \subsection{Halftoning}
-% DitherMethod, CharacterizedDropTable, OutputLevelList
+ DitherMethod, CharacterizedDropTable, OutputLevelList
 
 \subsection{Output}
-% RipResult, RipError, RunManifest
+ RipResult, RipError, RunManifest
 
 %----------------------------------------------------------------------------------------
-\chapter{Design}
-\label{chap:design}
+\chapter{Design}\label{chap:design}
 %----------------------------------------------------------------------------------------
 
 \section{System Architecture and Layering}
 
 \subsection{Clean Architecture}
-% Strict inward dependencies
+ Strict inward dependencies
 
-% Core <- Infrastructure <- Cli, Benchmarks, Samples
-% Core <- UnitTest
-% Infrastructure <- IntegrationTests, End2EndTests, TestingCorpus
+Core $ \leftarrow $ Infrastructure $ \leftarrow $ Cli, Benchmarks, Samples
+Core $ \leftarrow $ UnitTest
+Infrastructure $ \leftarrow $ IntegrationTests, End2EndTests, TestingCorpus
 
 \subsection{Host Ports}
-% IRipInputProvider, ProgressReporter, OutputPresenter, ImplementationProvider
+IRipInputProvider, ProgressReporter, OutputPresenter, ImplementationProvider
 
 \section{Prelight Validation and Job Planning}
 
 \subsection{Specification Engine}
-% PreflightValidator, IPreflightRule/IPreflightSpecification
+ PreflightValidator, IPreflightRule/IPreflightSpecification
 
 \subsection{Immutable Job Plan}
-% RipPlan, RipPlanBuilder
+ RipPlan, RipPlanBuilder
 
 \section{Pipeline Orchestration}
 
 \subsection{Stage Composition}
-% BandPipelineORchestrator
-% StageComposer 
-% IRipStep, IRipBandStep, IRipFullImageStep
+ BandPipelineORchestrator
+ StageComposer 
+ IRipStep, IRipBandStep, IRipFullImageStep
 
-% ImageToBands <=> BandsToImage 
-
+ImageToBands $ \leftrightarrow $ BandsToImage
 \subsection{Bounded Channels and Order Preservation}
-% BandProducerStep -> BandTransformStep -> BandConsumerStep
-% Source -> Pipe -> Sink
-% StepDecorators
+BandProducerStep $ \rightarrow $ BandTransformStep $ \rightarrow $ BandConsumerStep
+\\
+Source $ \rightarrow $ Pipe $ \rightarrow $ Sink
+\\
+StepDecorators
 
 \section{Banded Execution, Memory Control and Resampling Margins}
 
 \subsection{Memory Governance}
-% BandPlanner, BandAdmission, BandBuffferPool
+ BandPlanner, BandAdmission, BandBuffferPool
 
 \subsection{Streaming Input and Row Carry}
-% BandReader, BandRowCarry
-% SkiaBandReader, LibTiffBandReader, PsdBandReader
+ BandReader, BandRowCarry
+ SkiaBandReader, LibTiffBandReader, PsdBandReader
 
 \subsection{Data Layout}
-% Sample Arrangment -> Interleaved/Planar
-% SampleArrangementGuard
+ Sample Arrangment $ \rightarrow $ Interleaved/Planar
+ SampleArrangementGuard
 
 \section{Color, Calibration and Halftoning}
 
 \subsection{Color Conversion and Direct-Mapped Cache}
-% LittleCMSColorEngine, lcmsNET
-% IAlphaCompositor, IColorEngine
-% ColorLookupTable
+ LittleCMSColorEngine, lcmsNET
+ IAlphaCompositor, IColorEngine
+ ColorLookupTable
 
 \subsection{Resampling}
-% PreciseBandResampleEngine
-% MagickDistortBandResampleEngine
+ PreciseBandResampleEngine
+ MagickDistortBandResampleEngine
 
 \subsection{1D LUT Composition}
-% LutApplicationStrategy
+ LutApplicationStrategy
 
 \subsection{Halftoning and Packing}
-% IQuantizer
-% IDitherEngine
-% MaskScreener / ScreenKernel
+ IQuantizer
+ IDitherEngine
+ MaskScreener / ScreenKernel
 
 \section{Output Atomicity and Error Model}
 
 \subsection{Atomic Output Sinks}
-% TiffSeparationFiles, TiffCompositeFIle
+ TiffSeparationFiles, TiffCompositeFIle
 
 \subsection{Error and Cancellation Model}
-% RipResult / RipError, RipErrorCode
-% CancellationToken
+ RipResult / RipError, RipErrorCode
+ CancellationToken
 
 %----------------------------------------------------------------------------------------
-\chapter{Implementation}
-\label{chap:implemenentation}
+\chapter{Implementation}\label{chap:implemenentation}
 %----------------------------------------------------------------------------------------
 
 
@@ -321,7 +316,7 @@ Optional. Max a few lines.
 \section{Solution architecture, Build System and Static Analysis}
 
 \subsection{Workspace and Project Layout}
-% Core, Infrastructure, Cli, Samples, Benchmarks, UnitTest, IntegrationTests
+ Core, Infrastructure, Cli, Samples, Benchmarks, UnitTest, IntegrationTests
 
 \subsection{Build and Dependency Governanace}
 
@@ -329,100 +324,99 @@ Optional. Max a few lines.
 \section{Core Data Models, Memory Pooling and Banded Orchestration}
 
 \subsection{Zero-Copy and Layout Primitives}
-% COntoneBand, ContoneIMage, SampleStrides, PlanarRows
+ COntoneBand, ContoneIMage, SampleStrides, PlanarRows
 
 \subsection{Buffer Pooling}
-% MemoryPool
+ MemoryPool
 
 \subsection{Pipes and Filter Execution}
-% StageComposer, ImagePipelineOrchestrator/BandPipelineOrchestrator
-% BandPipe, BandADmission
-% BandTransformStep
+ StageComposer, ImagePipelineOrchestrator/BandPipelineOrchestrator
+ BandPipe, BandADmission
+ BandTransformStep
 
 \section{Input Decoding, Geomtry and Resampling}
 
 \subsection{Streaming Band Readers and Row Carry}
-% BandReaderBase, BandRowCarry
+ BandReaderBase, BandRowCarry
 
 \subsection{Format Specific Decoders}
-% LIbTiffBandReader / LibTiffImageReader
-% SkiaBandReader / SkiaImageReader
-% PsdBandReader / PSdImageReader / MagickPsdImageReader
+ LIbTiffBandReader / LibTiffImageReader
+ SkiaBandReader / SkiaImageReader
+ PsdBandReader / PSdImageReader / MagickPsdImageReader
 
 
 \subsection{Resampling and Banded Rotation}
-% PreciseBandResample, MagickDIstortBandResample
-% RotateBandStep
+ PreciseBandResample, MagickDIstortBandResample
+ RotateBandStep
 
 \section{Color Management, Memoization and 1D Calibration LUTs}
 
 \subsection{LittleCMS Integration}
-% LitteCMSCOlorEngine
+ LitteCMSCOlorEngine
 
 \subsection{Lock-Free COlor Memoization}
-% ColorLookupTable
+ ColorLookupTable
 
 \subsection{Calibration, Ink limits and LUTs}
-% TextCsvLutReader
+ TextCsvLutReader
 
 \section{Halftoning, 2-Bit packing and SIMD Vectorization}
 \subsection{Quantization}
-% IQuantizer, EquidistantQUantizer, NonEquidistantQUantizer
+ IQuantizer, EquidistantQUantizer, NonEquidistantQUantizer
 
 \subsection{Dithering Engines}
-% BLueNoise, FloydSteinberg, MultilevelOrdered, NearestLevel
+ BLueNoise, FloydSteinberg, MultilevelOrdered, NearestLevel
 
 \subsection{Portable SIMD Acceleration}
-% MaskScreener and ScreenKernel
-% NEarestLEvelPAckingEngine + TwoBItKernels
+ MaskScreener and ScreenKernel
+ NEarestLEvelPAckingEngine + TwoBItKernels
 
 \section{Output Writers and CLI}
 \section{Atomic Tiff Writers}
-% TiffSeparationFIles, TiffCOmpositeFile, SkiaThumbnailWriter
+ TiffSeparationFIles, TiffCOmpositeFile, SkiaThumbnailWriter
 
 \subsection{CLI}
-% CliApplication, CliFramework, CLiCOmmand
-% preflight, rip, config dump/validate, inspect, convert
+ CliApplication, CliFramework, CLiCOmmand
+ preflight, rip, config dump/validate, inspect, convert
 
 \section{Verification Tooling, Benchmarking Harness and CI/CD}
 \subsection{Automated Test Suite}
-% UnitTest
-% IntegrationTests
-% TestImageCOrpus
-% EndToEndTests
-% MemoryTests
+ UnitTest
+ IntegrationTests
+ TestImageCOrpus
+ EndToEndTests
+ MemoryTests
 
 \subsection{Benchmarking}
-% Benchmark Matrix, permutations
+ Benchmark Matrix, permutations
 
 \subsection{CI/CD and Release Packaging}
-% validate, test, security, package, release
-% Semantic versioning, semantic releasing, git hooks
+ validate, test, security, package, release
+ Semantic versioning, semantic releasing, git hooks
 
 %----------------------------------------------------------------------------------------
-\chapter{Evaluation}
-\label{chap:evaluation}
+\chapter{Evaluation}\label{chap:evaluation}
 %----------------------------------------------------------------------------------------
 
 \section{Evaluation Methodoloy and Experimental Setup}
 
 \subsection{Acceptance Criteria and Thresholds}
 % guarda nel csv delle issue di gitlab 
-% LittleCMSReferenceTransformTests
+ LittleCMSReferenceTransformTests
 
 \subsection{Test Environment}
-% specs del portatile aziendale / portatile personale
+ specs del portatile aziendale / portatile personale
 
 \subsection{Benchmarking Protocol}
-% benchmarks process isolation
+ benchmarks process isolation
 
 \section{Correctness, Equivalence and Determinism}
 
 \subsection{Icc Color Conversion Correctness}
-% LittleCMs's --no-optimize, lookuptable efficiency
+ LittleCMs's --no-optimize, lookuptable efficiency
 
 \subsection{Geometry and Halftone Tone Accuracy}
-% Precisione delle immagini in dimensione e tono su medium fisico (appropriato)
+ Precisione delle immagini in dimensione e tono su medium fisico
 % Mi servono gli scan da mostrare
 
 
@@ -431,7 +425,7 @@ Optional. Max a few lines.
 
 
 \subsection{SIMD vs Scalar Equivalence}
-% VectorizedCorpusTest
+VectorizedCorpusTest
 
 \section{Performance, Memory and Scalability Benchmarks}
 
@@ -441,14 +435,14 @@ Optional. Max a few lines.
 
 \subsection{Halftoning Method and SIMD Speedup}
 % 2-dither-methods
-% MaskScreener e TwoBitKernel
+MaskScreener e TwoBitKernel
 
 \subsection{Color Memoization}
-% COlorLookupTable
+ COlorLookupTable
 % 4-color-table-size
 
 \subsection{Memory Layout}
-% SAmple arrangement, Interleaved/Planar
+ SAmple arrangement, Interleaved/Planar
 
 \section{System Compatibility and Physical Validation}
 
@@ -456,11 +450,10 @@ Optional. Max a few lines.
 % I tag dei tiff
 
 \subsection{Physical COlorimetric Validation}
-% Delta E
+ Delta E
 
 %----------------------------------------------------------------------------------------
-\chapter{Conclusion}
-\label{chap:conclusion}
+\chapter{Conclusion}\label{chap:conclusion}
 %----------------------------------------------------------------------------------------
 
 
